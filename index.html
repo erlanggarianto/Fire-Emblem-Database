@@ -1,19 +1,183 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fire Emblem Database</title>
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Fire Emblem Database</h1>
-    </header>
-    <main>
-      <p>Welcome to the Fire Emblem Database.</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Byleth — Fire Emblem: Three Houses Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ── Navigation ────────────────────────── -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">FE3H</a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Characters</a></li>
+        <li><a href="#">Classes</a></li>
+        <li><a href="#">Skills</a></li>
+        <li><a href="#">Combat</a></li>
+        <li><a href="#">Chapters</a></li>
+        <li><a href="#">Monastery</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero Strip ────────────────────────── -->
+  <header class="character-hero">
+    <div class="hero-inner">
+
+      <!-- Row 1: identity + controls -->
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="avatar">B</div>
+          <div class="hero-nameblock">
+            <h1 class="hero-name">Byleth</h1>
+            <p class="hero-sub">The Ashen Demon &thinsp;·&thinsp; Professor of Garreg Mach</p>
+          </div>
+        </div>
+        <div class="hero-right">
+          <dl class="hero-meta">
+            <div class="meta-item"><dt>Bday</dt><dd>Yr. 1159</dd></div>
+            <div class="meta-item"><dt>Age</dt><dd>20</dd></div>
+            <div class="meta-item"><dt>Crest</dt><dd><span class="spoiler-tag" title="Click to reveal">Major Flames</span></dd></div>
+            <div class="meta-item"><dt>Likes</dt><dd>Teaching, Training</dd></div>
+          </dl>
+          <div class="gender-toggle">
+            <span class="gender-label">As</span>
+            <div class="toggle-group" role="group">
+              <button class="toggle-btn active" data-gender="male">♂ Male</button>
+              <button class="toggle-btn" data-gender="female">♀ Female</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: quick-stat strip -->
+      <div class="hero-stat-strip" id="heroQuickStats"><!-- JS --></div>
+
+    </div>
+  </header>
+
+  <!-- ── Page Layout ───────────────────────── -->
+  <div class="page-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="section-nav" aria-label="Page sections">
+        <p class="sidebar-heading">On This Page</p>
+        <ul>
+          <li><a href="#stats"         class="section-link">Base Stats</a></li>
+          <li><a href="#proficiencies" class="section-link">Proficiencies</a></li>
+          <li><a href="#magic"         class="section-link">Magic</a></li>
+          <li><a href="#abilities"     class="section-link">Abilities</a></li>
+          <li><a href="#combat-arts"   class="section-link">Combat Arts</a></li>
+          <li><a href="#support"       class="section-link">Support</a></li>
+          <li><a href="#classes"       class="section-link">Classes</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Base Stats -->
+      <section id="stats" class="content-section">
+        <div class="section-header">
+          <h2>Base Stats</h2>
+          <label class="growths-toggle" title="Show growth rates">
+            <input type="checkbox" id="growthsToggle">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span>Growths</span>
+          </label>
+        </div>
+        <div class="stats-grid" id="statsGrid"><!-- JS --></div>
+        <p class="section-note">Level 1 · Commoner · Growths are base values before class modifiers.</p>
+      </section>
+
+      <!-- Proficiencies -->
+      <section id="proficiencies" class="content-section">
+        <div class="section-header">
+          <h2>Proficiencies</h2>
+          <span class="legend"><span class="gold">✦</span> Budding Talent</span>
+        </div>
+        <div class="prof-chips" id="proficiencyGrid"><!-- JS --></div>
+      </section>
+
+      <!-- Magic -->
+      <section id="magic" class="content-section">
+        <div class="section-header">
+          <h2>Magic Learned</h2>
+          <div class="tab-bar" id="magicTabs" role="tablist">
+            <button class="tab-btn active" data-tab="reason">Reason</button>
+            <button class="tab-btn" data-tab="faith">Faith</button>
+          </div>
+        </div>
+        <div class="compact-table">
+          <div class="ct-header">
+            <span>Req</span><span>Spell</span><span>Type</span><span>Uses</span>
+          </div>
+          <div id="magicContent"><!-- JS --></div>
+        </div>
+      </section>
+
+      <!-- Abilities -->
+      <section id="abilities" class="content-section">
+        <div class="section-header"><h2>Abilities</h2></div>
+        <div id="abilitiesContent"><!-- JS --></div>
+      </section>
+
+      <!-- Combat Arts -->
+      <section id="combat-arts" class="content-section">
+        <div class="section-header"><h2>Combat Arts</h2></div>
+        <div class="compact-table">
+          <div class="ct-header ca-cols">
+            <span>Name</span><span>Weapon</span><span>Effect</span><span>Mt</span><span>Hit</span><span>Crit</span>
+          </div>
+          <div id="combatArtsGrid"><!-- JS --></div>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section id="support" class="content-section">
+        <div class="section-header">
+          <h2>Support List</h2>
+          <button class="text-btn" id="supportToggle">Show all</button>
+        </div>
+        <div class="support-grid" id="supportGrid"><!-- JS --></div>
+      </section>
+
+      <!-- Classes -->
+      <section id="classes" class="content-section">
+        <div class="section-header">
+          <h2>Available Classes</h2>
+          <div class="tab-bar" id="classTabs" role="tablist">
+            <button class="tab-btn active" data-tab="beginner">Beginner</button>
+            <button class="tab-btn" data-tab="intermediate">Inter.</button>
+            <button class="tab-btn" data-tab="advanced">Advanced</button>
+            <button class="tab-btn" data-tab="master">Master</button>
+            <button class="tab-btn" data-tab="unique">Unique</button>
+            <button class="tab-btn" data-tab="dlc">DLC</button>
+          </div>
+        </div>
+        <div class="compact-table">
+          <div class="ct-header class-cols">
+            <span>Class</span><span>Type</span><span>Stat Bonuses</span><span>Mastery Ability</span>
+          </div>
+          <div id="classContent"><!-- JS --></div>
+        </div>
+      </section>
+
     </main>
-    <script src="js/main.js"></script>
-  </body>
+  </div>
+
+  <footer class="site-footer">
+    FE3H Database · Fan project, not affiliated with Nintendo or Intelligent Systems
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>
